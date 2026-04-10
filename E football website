@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>eFootball Ultimate Hub</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin:0;
+    font-family: 'Orbitron', sans-serif;
+    background:#05070d;
+    color:white;
+}
+
+/* HEADER */
+header {
+    display:flex;
+    justify-content:space-between;
+    padding:15px;
+    background:black;
+    box-shadow:0 0 10px #00ffcc;
+}
+
+.logo {
+    color:#00ffcc;
+    font-size:22px;
+}
+
+nav button {
+    background:none;
+    border:1px solid #00ffcc;
+    color:#00ffcc;
+    margin:5px;
+    padding:8px;
+    cursor:pointer;
+}
+
+/* HERO */
+.hero {
+    text-align:center;
+    padding:60px;
+    background:url('https://images.unsplash.com/photo-1517927033932-b3d18e61fb3a') center/cover;
+}
+
+.hero h1 {
+    font-size:40px;
+    text-shadow:0 0 10px black;
+}
+
+/* SECTION */
+.section {
+    display:none;
+    padding:20px;
+}
+.active { display:block; }
+
+/* PLAYER CARDS */
+.players {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+}
+
+.card {
+    background:#0d0d0d;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 0 10px #00ffcc44;
+}
+
+.card img {
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+
+.card h3 {
+    padding:10px;
+}
+
+/* BUTTON */
+.btn {
+    background:#00ffcc;
+    border:none;
+    padding:10px;
+    cursor:pointer;
+}
+
+/* TEAM */
+.team {
+    border:1px dashed #00ffcc;
+    padding:15px;
+    min-height:100px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">⚽ eFootball Ultimate</div>
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('login')">Login</button>
+<button onclick="show('players')">Players</button>
+<button onclick="show('team')">My Team</button>
+</nav>
+</header>
+
+<!-- HOME -->
+<div id="home" class="section active hero">
+<h1>Build Your Dream Team</h1>
+<p>Play. Compete. Win. 🔥</p>
+</div>
+
+<!-- LOGIN -->
+<div id="login" class="section">
+<h2>Login</h2>
+<input id="user" placeholder="Username"><br>
+<input id="pass" type="password" placeholder="Password"><br>
+<button class="btn" onclick="login()">Login</button>
+<p id="msg"></p>
+</div>
+
+<!-- PLAYERS -->
+<div id="players" class="section">
+<h2>Top Players</h2>
+
+<div class="players">
+
+<div class="card">
+<img src="https://i.imgur.com/6VBx3io.jpg">
+<h3>Lionel Messi ⭐ 97</h3>
+<button class="btn" onclick="addToTeam('Messi')">Add</button>
+</div>
+
+<div class="card">
+<img src="https://i.imgur.com/u6dY5Zp.jpg">
+<h3>Cristiano Ronaldo ⭐ 95</h3>
+<button class="btn" onclick="addToTeam('Ronaldo')">Add</button>
+</div>
+
+<div class="card">
+<img src="https://i.imgur.com/X7K4k0S.jpg">
+<h3>Mbappé ⭐ 98</h3>
+<button class="btn" onclick="addToTeam('Mbappe')">Add</button>
+</div>
+
+</div>
+</div>
+
+<!-- TEAM BUILDER -->
+<div id="team" class="section">
+<h2>My Team ⚽</h2>
+<div id="teamList" class="team"></div>
+</div>
+
+<script>
+
+// NAV
+function show(id){
+document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+// LOGIN
+function login(){
+let u=document.getElementById("user").value;
+let p=document.getElementById("pass").value;
+
+if(u && p){
+document.getElementById("msg").innerText="Welcome "+u+" 🎮";
+}else{
+document.getElementById("msg").innerText="Enter details";
+}
+}
+
+// TEAM SYSTEM
+let team=[];
+
+function addToTeam(name){
+team.push(name);
+renderTeam();
+}
+
+function renderTeam(){
+let box=document.getElementById("teamList");
+box.innerHTML="";
+
+team.forEach(p=>{
+box.innerHTML+=`<div>${p}</div>`;
+});
+}
+
+</script>
+
+</body>
+</html>
